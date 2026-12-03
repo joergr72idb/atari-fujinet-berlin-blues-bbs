@@ -8,6 +8,8 @@
 #                                                  TCP 9996 <-> UDP 9998, so it works next to the live BBS.
 #                                                  Stop: close Altirra, then tools/inst.sh test stop (also ends the hub).
 cd "$(dirname "$0")/.."
+# toolchain: $DEV, else the Atari development kit, else a self-built ../atari-dev (same rule as the Makefile)
+[ -n "$DEV" ] || for d in ../development-kit-atari-xl-and-fujinet ../atari-dev; do [ -d $d/opt ] && { DEV=$d; break; }; done
 SDDIR=build/testsd
 FN=build/fujinet-test
 mkdir -p $SDDIR/bbs $FN
@@ -26,15 +28,18 @@ rm -f build/rec*.avi build/rec*.wav     # atari800 won't overwrite ("All video f
 sleep 2
 if [ -n "$ALTIRRA" ]; then
   # Altirra's netsio.atdevice talks TCP 9996 to netsiohub, the hub UDP 9998 to the test FujiNet-PC
+  # needs a self-built ../atari-dev with Altirra + fujinet-emulator-bridge (setup guide section 7)
+  A=../atari-dev
+  [ -x $A/tools/altirra.sh ] && [ -d $A/src/fujinet-emulator-bridge ] || { echo "ALTIRRA=1 needs $A with Altirra + fujinet-emulator-bridge (setup guide section 7)"; exit 1; }
   if ss -ltn | grep -q ":9996 "; then echo "TCP 9996 is in use (another netsiohub?) - stop it first"; exit 1; fi
-  (cd ../atari-dev/src/fujinet-emulator-bridge/fujinet-bridge && \
+  (cd $A/src/fujinet-emulator-bridge/fujinet-bridge && \
    nohup python3 -m netsiohub --netsio-port 9998 > "$OLDPWD/build/hub-test.log" 2>&1 < /dev/null &)
   sleep 2
   case "$1" in /*) x=$1 ;; *) x=$PWD/$1 ;; esac
-  nohup ../atari-dev/tools/altirra.sh "$x" > build/emu.log 2>&1 < /dev/null &
+  nohup $A/tools/altirra.sh "$x" > build/emu.log 2>&1 < /dev/null &
 else
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy nohup timeout "${2:-300}" \
-  ../atari-dev/opt/atari800/bin/atari800 -config atari800.cfg -xl -netsio 9998 -run "$1" ${VIDEO:+-record-video -vname build/rec%d.avi} ${AUDIO:+-record-audio -aname build/rec%d.wav} \
+  "$DEV/opt/atari800/bin/atari800" -config atari800.cfg -xl -netsio 9998 -run "$1" ${VIDEO:+-record-video -vname build/rec%d.avi} ${AUDIO:+-record-audio -aname build/rec%d.wav} \
   > build/emu.log 2>&1 < /dev/null &
 fi
 for i in $(seq 1 60); do

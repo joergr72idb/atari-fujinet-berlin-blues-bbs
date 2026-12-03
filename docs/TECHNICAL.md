@@ -10,7 +10,8 @@ build, customizing. Source `docs/guide/setup-guide.html`, rebuild with `docs/gui
 navigation, key input + sysop console. Rebuild after code changes: `cd docs/pap && python3 gen.py` (needs Graphviz
 `dot`, `pdfunite`, `gs`).
 
-- C with cc65 (`-t atari`) + fujinet-lib, toolchain from `../atari-dev`.
+- C with cc65 (`-t atari`) + fujinet-lib, toolchain from the Atari development kit (`../development-kit-atari-xl-and-fujinet`)
+  or a self-built `../atari-dev` (setup guide); the first one with an `opt/` folder wins, `DEV=` overrides.
 - Data on the FujiNet SD card under `/bbs/` (here: `sd/bbs/`, served by our own FujiNet-PC in `opt/fujinet-pc`).
 - Callers: PC/Mac/phone telnet (ASCII), Atari 8-bit (ATASCII), C64 (PETSCII), Schneider CPC (ASCII).
 - Template for look and menus: the 1987 session transcript in `acc-pokey/articles/pokey_nr5/ONLINE.txt`.
@@ -122,7 +123,7 @@ the internet via the existing DynDNS name, port 6502. Tested from a phone on mob
 - **Modes:** write (`wb`, truncates!), append (`OPEN_MODE_APPEND`, `ab`), read + `network_seek` work.
 - **Line ends:** cc65 (atari) turns `\n` in strings into ATASCII EOL `$9B`. For telnet use octal
   escapes `"\015\012"` (not `\x0d\x0a…` – a following hex letter is eaten into the escape).
-- **Port 9997:** the Altirra NetSIO hub from `atari-dev` also binds UDP 9997; while it runs,
+- **Port 9997:** the Altirra NetSIO hub (netsiohub) also binds UDP 9997; while it runs,
   atari800 can't talk to FujiNet-PC (every call returns error 1). `make run` stops it first.
 - **Background emulator:** start atari800 with `< /dev/null` (else it stops on terminal input).
 - In one of five runs the listener didn't appear within 80 s – cause: FujiNet-PC crash on reboot (see phase 6 item 2).

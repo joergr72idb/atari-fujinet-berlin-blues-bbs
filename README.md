@@ -73,10 +73,12 @@ BBS sends plain ASCII, which a C64 shows in lower case (left); after "3=C64" eve
 Runs the Atari in **atari800** and the FujiNet in **FujiNet-PC** on a Linux box. This is how the BBS runs
 online today.
 
-1. **Toolchain:** cc65, fujinet-lib (Atari 5.1.0), atari800 (7.2.1, with NetSIO) and FujiNet-PC. The Makefile
-   expects them in a sibling folder `../atari-dev` (cc65, fujinet-lib and atari800 under `../atari-dev/opt/`) and
-   FujiNet-PC in `opt/fujinet-pc/` (other place: `make DEV=/path`). How to build all of them step by step:
-   [`docs/guide/setup-guide.pdf`](docs/guide/setup-guide.pdf).
+1. **Toolchain:** cc65, fujinet-lib (Atari 5.1.0), atari800 (7.2.1, with NetSIO) and FujiNet-PC. Easiest: the
+   [Atari development kit](https://github.com/joergr72idb/development-kit-atari-xl-and-fujinet) in a sibling folder
+   `../development-kit-atari-xl-and-fujinet` - its `tools/setup-linux.sh` builds cc65, fujinet-lib, atari800 and
+   FujiNet-PC. Or build them yourself into `../atari-dev/opt/`, step by step:
+   [`docs/guide/setup-guide.pdf`](docs/guide/setup-guide.pdf). The Makefile takes the first of the two that has an
+   `opt/` folder (other place: `make DEV=/path`). The BBS runs its own FujiNet-PC copy from `opt/fujinet-pc/`.
 2. **Atari OS ROM:** `atari800.cfg` uses `rom/ATARIXL.ROM`. Atari's ROMs are copyrighted and not in this repo –
    put your own dump there, or delete the `ROM_OS_BB01R2=` line in `atari800.cfg` to use the built-in AltirraOS.
 3. **Language:** `echo 'BBS_LANG = de' > config.mk` for German (default: English).

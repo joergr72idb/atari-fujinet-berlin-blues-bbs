@@ -78,8 +78,14 @@ system-wide (except the distribution packages in section 2).</p>
 <tr><td><code>blues-bbs/</code></td><td>The BBS: <code>src/</code> (C), <code>lang/</code> (texts), <code>sd/bbs/</code> (BBS data =
   SD card), <code>opt/fujinet-pc/</code> (its own FujiNet-PC instance), <code>tools/</code>, <code>docs/</code></td></tr>
 </table>
-<p>The BBS Makefile finds the toolchain via <code>DEV ?= ../atari-dev</code>; with another location:
-<code>make DEV=/path/to/atari-dev</code>.</p>
+<p>The BBS Makefile finds the toolchain in <code>../development-kit-atari-xl-and-fujinet</code> or
+<code>../atari-dev</code> (the first one with an <code>opt/</code> folder); with another location:
+<code>make DEV=/path/to/toolchain</code>.</p>
+<div class="note"><b>Shortcut:</b> the <a href="https://github.com/joergr72idb/development-kit-atari-xl-and-fujinet">Atari
+development kit</a> builds cc65, fujinet-lib, atari800 with NetSIO and FujiNet-PC with one script
+(<code>tools/setup-linux.sh</code>). Clone it next to <code>blues-bbs/</code> and skip sections 3-6 (copy its
+<code>opt/fujinet-pc</code> to <code>blues-bbs/opt/fujinet-pc</code> as in section 6). Altirra (section 7) still needs
+<code>atari-dev/</code> as described there.</div>
 
 <h2>2. Prerequisites</h2>
 <pre>sudo apt install build-essential git make gcc python3 python3-venv cmake \

@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 Berlin Blues BBS for Atari XL + FujiNet (telnet port 6502). Setup + customizing: README.md; plan, phases, FujiNet findings: docs/TECHNICAL.md (keep it updated).
-Toolchain/dev loop: ../atari-dev (README + CLAUDE.md there).
+Toolchain: ../development-kit-atari-xl-and-fujinet (the Atari devkit, preferred) or a self-built ../atari-dev (setup guide);
+Makefile, tools/emu.sh and test_phase6.py pick the first with opt/, override with DEV=. ALTIRRA=1 still needs ../atari-dev (2026-12-03).
 
 - Caller output goes through `term_puts()` with `'\n'` (= $9B) as line end; term.c converts. Raw `net_*` writes
   need CR/LF as `"\015\012"` (cc65 atari maps `\n` to $9B).

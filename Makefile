@@ -1,6 +1,10 @@
-# Berlin Blues BBS - uses the toolchain from ../atari-dev (cc65, fujinet-lib, atari800, Altirra)
+# Berlin Blues BBS - toolchain (cc65, fujinet-lib, atari800): the Atari development kit
+# (../development-kit-atari-xl-and-fujinet, built by its tools/setup-*.sh) or a self-built ../atari-dev
+# (docs/guide/setup-guide.pdf); the first one with an opt/ folder wins. Other place: make DEV=/path
 
-DEV      ?= $(abspath ../atari-dev)
+DEVKIT   := $(firstword $(wildcard ../development-kit-atari-xl-and-fujinet/opt ../atari-dev/opt))
+DEV      ?= $(abspath $(if $(DEVKIT),$(DEVKIT)/..,../development-kit-atari-xl-and-fujinet))
+export DEV
 CL65     := $(DEV)/opt/cc65/bin/cl65
 FNLIB    := $(DEV)/opt/fujinet-lib
 FNLIBA   := $(wildcard $(FNLIB)/fujinet-atari-*.lib)
@@ -62,7 +66,7 @@ fujinet:
 	@test -n "$$(tools/inst.sh live fujinet)" || ( cd $(FUJINET) && \
 	  nohup $(CURDIR)/tools/run-fujinet >> $(CURDIR)/build/fujinet.log 2>&1 & sleep 2 )
 
-# the Altirra NetSIO hub (atari-dev) also binds UDP 9997, atari800 needs it
+# the Altirra NetSIO hub (netsiohub, setup guide section 7) also binds UDP 9997, atari800 needs it
 nohub:
 	@pkill -f "python3 -m [n]etsiohub" && sleep 1 || true
 

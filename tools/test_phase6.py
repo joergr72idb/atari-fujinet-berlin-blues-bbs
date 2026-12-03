@@ -6,6 +6,10 @@ import os, signal, socket, subprocess, time, pathlib
 from bbstest import Call
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# toolchain: $DEV, else the Atari development kit, else a self-built ../atari-dev (same rule as the Makefile)
+DEV = os.environ.get('DEV') or next((str(d) for d in (ROOT.parent / 'development-kit-atari-xl-and-fujinet',
+                                                      ROOT.parent / 'atari-dev') if (d / 'opt').is_dir()), '')
+ATARI800 = f'{DEV}/opt/atari800/bin/atari800'
 LOGIN_IDLE, LOGIN_TOTAL = 20, 60
 
 def guest(name):
@@ -123,7 +127,7 @@ def cold_start():
     for p in inst('atari800'):
         os.kill(int(p), signal.SIGTERM)
     time.sleep(2)
-    subprocess.Popen('SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy exec nohup timeout 900 ../atari-dev/opt/atari800/bin/atari800 '
+    subprocess.Popen(f'SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy exec nohup timeout 900 {ATARI800} '
                      '-config atari800.cfg -xl -netsio 9998 -run build/test/bbs.xex >> build/emu.log 2>&1 < /dev/null',
                      shell=True, cwd=ROOT, start_new_session=True)
     t0 = time.time()
@@ -219,7 +223,7 @@ def restart_instance():
     subprocess.Popen('cd build/fujinet-test && exec nohup ./run-fujinet -u http://127.0.0.1:8001 '
                      '>> ../fujinet-test.log 2>&1 < /dev/null', shell=True, cwd=ROOT, start_new_session=True)
     time.sleep(2)
-    subprocess.Popen('SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy exec nohup timeout 900 ../atari-dev/opt/atari800/bin/atari800 '
+    subprocess.Popen(f'SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy exec nohup timeout 900 {ATARI800} '
                      '-config atari800.cfg -xl -netsio 9998 -run build/test/bbs.xex >> build/emu.log 2>&1 < /dev/null',
                      shell=True, cwd=ROOT, start_new_session=True)
 
