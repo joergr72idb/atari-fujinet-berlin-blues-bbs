@@ -1,0 +1,20 @@
+# systemd user service for the live BBS (phase 6 item 5) - installed by `make service` (@ROOT@ = repo path).
+# Runs in the desktop session: the atari800 window is the sysop screen. Starts at login; for a reboot
+# without you, turn on automatic login (GNOME Settings > Users).
+[Unit]
+Description=Berlin Blues BBS (atari800 + FujiNet-PC, telnet 6502)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=@ROOT@/tools/live.sh live
+StandardOutput=append:@ROOT@/build/live.log
+StandardError=inherit
+# the supervisor gets SIGTERM and stops both itself; leftovers are killed after the timeout
+KillMode=mixed
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target
