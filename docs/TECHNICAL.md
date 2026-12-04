@@ -362,5 +362,5 @@ Run 2026-11-03, 8 h (06:48–14:49): **1436 calls, 1434 ok, 2 failed, 0 data pro
 Note for callers: a busy line looks like a hanging connection – worth saying in the announcement.
 
 **Item 5 – go-live / unattended operation:** parked 2026-11-03 – depends on whether the BBS runs on real
-hardware or in the emulator. Untracked draft for the emulator case in `drafts/` (supervisor/watchdog
+hardware or in the emulator. Committed draft for the emulator case in `drafts/` (supervisor/watchdog
 `live.sh`, systemd user service), not tested. Backup cron is installed (item 3), log rotation exists (`tools/logrotate.sh`).
