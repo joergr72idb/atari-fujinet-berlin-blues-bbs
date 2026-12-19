@@ -2,7 +2,7 @@
 ; SIO masks the OS keyboard IRQ, and FujiNet is polled all the time, so the OS loses keys
 ; (or delivers a held key twice). The immediate VBI still runs during SIO: it watches
 ; POKEY's "key down" bit and queues the key code once per press. The OS keyboard IRQ is
-; switched off while the driver is installed.
+; switched off while the driver is installed, so the driver also ends the attract mode.
 
         .include "atari.inc"
 
@@ -24,6 +24,8 @@ vbi:    lda SKSTAT
         lda held
         bne chain               ; same press, already queued
         inc held
+        lda #0                  ; a key press ends the attract mode (the OS does this in the
+        sta ATRACT              ; keyboard IRQ, which is off here)
         ldx head
         lda KBCODE
         sta queue,x

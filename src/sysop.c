@@ -21,6 +21,7 @@
 #define LMARGN  0x52
 #define KEYDEF  0x79                        /* XL OS: key code -> ATASCII table */
 #define SHFLOK  0x2BE
+#define ATRACT  0x4D                        /* attract mode counter (colour cycling) */
 #define ESC     0x1B
 #define PAGE_SECONDS 30
 
@@ -86,6 +87,8 @@ void sysop_status(void)
 {
     char t[12];
 
+    if (net_online() || term_local)
+        POKE(ATRACT, 0);                    /* no attract mode while someone is online */
     if (ELAPSED(last_status) < CLOCKS_PER_SEC / 2)
         return;
     last_status = clock();
