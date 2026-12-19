@@ -1,5 +1,10 @@
 # Berlin Blues BBS
 
+> **Made with AI:** most of this project was built together with Claude, Anthropic's AI assistant:
+> much of the code, the documentation and the texts. The idea, the testing and the decisions about
+> what goes in are mine. If you'd rather not spend your time on AI-assisted work, that's completely
+> fine - thanks for stopping by!
+
 A revival of the **Berlin-Blues-Box**, the 1987 mailbox of the Atari-Club Celle, as a single-line BBS on an
 **Atari XL with FujiNet**. Callers dial in via **telnet** (default port 6502) from a PC, Mac or phone, or from an
 Atari 8-bit, C64 or Schneider CPC (with the M4 board: [cpc-telnet](https://github.com/joergr72idb/cpc-telnet)).
