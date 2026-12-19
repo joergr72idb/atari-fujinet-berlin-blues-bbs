@@ -110,6 +110,11 @@ online today.
 > **Tested on real hardware 2026-12-19:** Atari XL + FujiNet (hardware 1.1–1.5), online via DynDNS and a
 > router port forward; a caller from outside logged in and chatted with the sysop.
 
+![First start of Berlin Blues BBS on a real Atari XL with FujiNet](docs/images/real-atari-2026-12-19.jpg)
+
+*First start on a real Atari XL + FujiNet (2026-12-19): menus and `bbs.cfg` read from the SD card,
+`users.dat` created with SYSOP, `sysop.txt` deleted, waiting for a call.*
+
 You need an **Atari 800XL/130XE** (64 KB) and a **FujiNet** with an SD card, connected to your WLAN.
 
 **FujiNet firmware newer than v1.6.1.** The BBS reads and writes its files at fixed positions (SIO
