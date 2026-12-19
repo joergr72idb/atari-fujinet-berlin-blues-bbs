@@ -107,18 +107,28 @@ online today.
 
 ## Setup b) Real hardware
 
-> **Not tested on real hardware yet.** Everything below follows from the FujiNet docs and the emulator
-> setup; please report what works.
+> **Tested on real hardware 2026-12-19:** Atari XL + FujiNet (hardware 1.1–1.5), online via DynDNS and a
+> router port forward; a caller from outside logged in and chatted with the sysop.
 
 You need an **Atari 800XL/130XE** (64 KB) and a **FujiNet** with an SD card, connected to your WLAN.
+
+**FujiNet firmware newer than v1.6.1.** The BBS reads and writes its files at fixed positions (SIO
+command `NET_SEEK`) and relies on short reads being padded – both only exist in the firmware source
+since September 2026; no release has them yet (v1.6.0 and v1.6.1: the BBS hangs at the first SD read).
+Until a release has them, build the firmware yourself from
+[fujinet-firmware](https://github.com/FujiNetWIFI/fujinet-firmware) (tested: commit `f0b62cb0`,
+`./build.sh -s fujinet-atari-v1`, then `./build.sh -b -z`) and flash it with esptool, after a full
+backup of the old flash (`esptool.py read_flash 0 0x1000000 backup.bin`).
 
 1. **Build** the BBS on a PC (toolchain as in a), steps 1 and 3): `make` → `build/bbs.xex`.
 2. **SD card:** copy `build/bbs.xex` to the card, and the folder `sd/bbs/` as `/bbs/` (menus, texts,
    `bbs.cfg`). Put the initial sysop password into `/bbs/sysop.txt` (one line) – the BBS deletes the file
    after the first start.
-3. **Boot:** start the Atari with the FujiNet, select the SD card in the FujiNet config and boot `bbs.xex`.
+3. **Boot:** hold **OPTION** while switching the Atari on (BASIC off – with BASIC the BBS stops with
+   "Not enough memory"), select the SD card in the FujiNet config and boot `bbs.xex`.
    The Atari's screen and keyboard are the sysop console.
-4. **Online:** forward TCP port 6502 on your router to the FujiNet's IP address (DHCP reservation).
+4. **Online:** forward only TCP port 6502 on your router to the FujiNet's IP address (DHCP reservation) –
+   never the whole device (exposed host/DMZ): the FujiNet's web config on port 80 has no password.
    FujiNet's clock gives date and time.
 5. **Backup:** take the SD card out now and then and copy `/bbs/`.
 

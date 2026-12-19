@@ -120,7 +120,8 @@ the internet via the existing DynDNS name, port 6502. Tested from a phone on mob
   TCP connect succeeds but waits until the line is free – no "busy" message possible.
 - **SD path:** use `N2:SD:///bbs/file` (empty host). `SD://bbs/file` treats `bbs` as host and
   writes to the SD root; `SD:/bbs/file` is not parsed as a URL.
-- **Modes:** write (`wb`, truncates!), append (`OPEN_MODE_APPEND`, `ab`), read + `network_seek` work.
+- **Modes:** write (`wb`, truncates!), append (`OPEN_MODE_APPEND`, `ab`), read + `network_seek` work. `network_seek`
+  needs firmware newer than v1.6.1 (see real-hardware tests R2/R3).
 - **Line ends:** cc65 (atari) turns `\n` in strings into ATASCII EOL `$9B`. For telnet use octal
   escapes `"\015\012"` (not `\x0d\x0a…` – a following hex letter is eaten into the escape).
 - **Port 9997:** the Altirra NetSIO hub (netsiohub) also binds UDP 9997; while it runs,
@@ -357,6 +358,16 @@ Run 2026-11-03, 8 h (06:48–14:49): **1436 calls, 1434 ok, 2 failed, 0 data pro
 | 5 | FujiNet-PC web UI `:8000` from outside | ✔ timeout – not forwarded |
 | 6a | C64 with a real terminal program: VICE 3.10 (x64sc), userport RS232 wired to `localhost:6502`, ccgmsterm v0.2 at 2400 baud (`tools/c64call.sh`) | ✔ PETSCII, case, menus fine. VICE connects as soon as ccgmsterm starts, so the 60 s pre-login limit runs from then – press RETURN right away |
 | 6b | Real Atari XL (FujiNet) and real C64 (Meatloaf) as callers | open |
+
+*Real hardware* (2026-12-19, Atari XL + FujiNet hardware 1.1–1.5, ESP32 16 MB):
+
+| # | Test | Result |
+|---|------|--------|
+| R1 | Boot `bbs.xex` with BASIC on | ✘ cc65 start-up check: "Not enough memory" (program + BSS + 2 KB stack need RAM up to ~$A19D, BASIC leaves RAMTOP at $A000) – hold OPTION at power-on |
+| R2 | FujiNet firmware v1.6.0 (release 2026-05-01): `spike.xex` | write/append/read open 0 (OK), `network_seek` 1 (error), then hangs in the read; `bbs.xex` hangs at the first SD read (`menus.txt`), no listener. v1.6.0/v1.6.1 have no SIO `NET_SEEK` – it came with the network device rework (2026-09-09), short-read padding later in September. FujiNet-PC used for development: v1.6.2-dev 2026-10-30 |
+| R3 | Firmware built from `f0b62cb0` (2026-10-30, `fujinet-atari-v1`), flashed with esptool | ✔ WLAN settings kept; BBS starts, SD read/write, listener on 6502 |
+| R4 | Online via DynDNS + router forward to the FujiNet, outside caller logs in, sysop chat | ✔ |
+
 | 7 | First real RTCLOK wrap (3.9 days after the 2026-11-03 15:59 restart) | open – Sat 2026-11-07 ~13:12 |
 
 Note for callers: a busy line looks like a hanging connection – worth saying in the announcement.
