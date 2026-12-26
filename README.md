@@ -163,6 +163,19 @@ agree on special characters.
 | **L** | local login on the Atari's own keyboard and screen |
 | **Q** | shut down cleanly |
 
+## Thanks
+
+- The **Atari-Club Celle** and Immo, sysop of the 1987 box: the original, and the session in Pokey Nr. 5 this
+  revival is built from.
+- [FujiNet](https://fujinet.online/) - Thomas Cherryhomes and the whole FujiNet community: the network card
+  that puts an Atari on the internet, and [FujiNet-PC](https://github.com/FujiNetWIFI/fujinet-firmware), on
+  which the emulated box runs.
+- [fujinet-lib](https://github.com/FujiNetWIFI/fujinet-lib) (the FujiNet developers): the network calls.
+- [cc65](https://github.com/cc65/cc65) (the cc65 team): the C compiler.
+- [atari800](https://github.com/atari800/atari800) (the atari800 team) and [Altirra](https://www.virtualdub.org/altirra.html)
+  by Avery Lee, with its free AltirraOS: the emulators.
+- The photographers of the two pictures above (credited under them) and Wikimedia Commons.
+
 ## More
 
 - [`docs/TECHNICAL.md`](docs/TECHNICAL.md) – how it works: phases, FujiNet findings, data formats, the
